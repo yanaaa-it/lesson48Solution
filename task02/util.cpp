@@ -1,46 +1,56 @@
 #include"util.h"
-void print(string msg) {
-	cout << msg << endl;
+void print(string s) {
+	cout << s;
 }
+
 void init_random(int array[], int length, int a, int b) {
 	if (a > b) {
-		int t = a;
-		a = b;
-		b = t;
+		int temp = b;
+		b = a;
+		a = temp;
 	}
-	for (int i = 0; i < length; i++) {
-		array[i] = rand() % (b - a + 1) + a;
+
+	for (int i = 0; i < length; i++)
+	{
+		array[i] = rand() % (b - a + 1);
+	}
+
+}
+
+void init_user(int array[], int lenght) {
+	cout << "Input your array elements: ";
+	for (int index = 0; index < lenght; index++)
+	{
+		cout << "array[" << index + 1 << ']';
+		cin >> array[index];
 	}
 }
-void init_user(int array[], int length, int a, int b) {
-	cout << "input array element:";
-	for (int i = 0; i < length; i++) {
-		cin>>array[i];
+
+string convert(int array[], int lenght) {
+	string s = "" + to_string(array[0]);
+	for (int index = 0; index < lenght; index++)
+	{
+		s += " " + to_string(array[index]);
 	}
-}
-string convert(int array[], int length) {
-	string s = to_string(array[0]);
-	for (int i = 0; i < length; i++) {
-		string s = to_string(array[i]) + " ";
-	}
+
 	return s;
 }
+
 string get_time(long long start, long long finish) {
 	if (start > finish) {
 		int t = start;
 		start = finish;
 		finish = t;
 	}
-	string result = " ";
+	string result = "";
 
 	long long time = finish - start;
 
-	result +=to_string (time / 3600);
+	result += to_string(time / 3600);
 
-	long long min = time % 3600 / 60;
+	result += " : " + to_string((time % 3600) / 60);
 
-	result += ":" + to_string(min);
-	result += ":" + to_string(time % 60);
+	result += " : " + to_string(time % 60);
 
 	return result;
 }

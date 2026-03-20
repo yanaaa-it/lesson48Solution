@@ -1,12 +1,18 @@
 #include"util.h"
 
 int main() {
-	int array[SIZE];
+	srand(time(NULL));
+	int array[DEFAULT_SIZE];
 	int size;
 
-	cout << "input size number:";
+	cout << "Input size: ";
 	cin >> size;
-	init_random(array, size, 3, 6);
+
+	init_random(array, size, 0, 100);
+
+
+	cout << "Befor sorting: ";
+	print(convert(array, size));
 
 	long long start = time(NULL);
 
@@ -14,10 +20,11 @@ int main() {
 
 	long long finish = time(NULL);
 
-	print("time:" + to_string(finish - start));
+	print(get_time(finish, start));
 
-
+	cout << "\n\nAfter sorting: " << endl;
 	print(convert(array, size));
 
-	
+
+	return 0;
 }
